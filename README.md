@@ -27,7 +27,7 @@ DistilBERT per-class F1: negative 0.80, neutral 0.76, positive 0.84. Neutral is 
 ## Architecture
 
 - **Frontend (`frontend/`):** React 19, Vite 8, Tailwind CSS v4, `@huggingface/transformers` (`dtype: "q8"`).
-- **Model:** Fine-tuned `DistilBertForSequenceClassification` exported to INT8 quantized ONNX (`onnx/model_quantized.onnx`, `64.25 MB`) and cached in the visitor's browser after the first prediction.
+- **Model:** Fine-tuned `DistilBertForSequenceClassification` exported to INT8 quantized ONNX (`onnx/model_quantized.onnx`, `67.4 MB`) and cached in the visitor's browser after the first prediction.
 - **Hosting:** Static deployment on Vercel (zero backend servers, zero cold starts, zero API quotas).
 
 ---
