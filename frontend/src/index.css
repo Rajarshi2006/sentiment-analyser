@@ -1,0 +1,233 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  color: #f4f4f4;
+  background: #090909;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(255,255,255,0.035), transparent 38%),
+    #090909;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #303030;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Sidebar */
+
+aside {
+  background: #0b0b0b !important;
+  border-color: #202020 !important;
+}
+
+aside h1 {
+  font-family: "Manrope", sans-serif;
+  letter-spacing: -1.2px;
+}
+
+aside nav button {
+  min-height: 46px;
+  border: 1px solid transparent;
+  border-radius: 9px !important;
+  font-weight: 500;
+  transition: all 180ms ease;
+}
+
+aside nav button:not(.bg-white):hover {
+  border-color: #252525;
+  background: #151515 !important;
+}
+
+aside nav button.bg-white {
+  box-shadow: 0 4px 18px rgba(255,255,255,0.07);
+}
+
+/* Header */
+
+main > header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(9,9,9,0.85);
+  backdrop-filter: blur(18px);
+  border-color: #202020 !important;
+}
+
+main > header h2 {
+  letter-spacing: -0.4px;
+}
+
+/* Main content */
+
+main section {
+  padding-top: 42px !important;
+}
+
+main section h1 {
+  letter-spacing: -1.5px;
+}
+
+main section h2,
+main section h3 {
+  letter-spacing: -0.5px;
+}
+
+/* Dashboard cards */
+
+div[class~="bg-[#111]"] {
+  background: linear-gradient(145deg, #131313, #0e0e0e) !important;
+  border-color: #252525 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    background 200ms ease;
+}
+
+div[class~="bg-[#111]"]:hover {
+  border-color: #383838 !important;
+}
+
+/* Statistic cards */
+
+.grid > div[class~="bg-[#111]"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.grid > div[class~="bg-[#111]"] h3 {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+/* Text input */
+
+textarea {
+  line-height: 1.8;
+  border-radius: 12px !important;
+  background: #090909 !important;
+  border-color: #292929 !important;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+textarea:focus {
+  border-color: #777 !important;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.035);
+}
+
+textarea::placeholder {
+  color: #555 !important;
+}
+
+/* Buttons */
+
+button {
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Primary buttons */
+
+button.bg-white {
+  box-shadow: 0 4px 16px rgba(255,255,255,0.06);
+}
+
+button.bg-white:hover:not(:disabled) {
+  box-shadow: 0 5px 22px rgba(255,255,255,0.12);
+}
+
+/* Probability and analytics bars */
+
+[class*="rounded-full"] > div.bg-white {
+  box-shadow: 0 0 12px rgba(255,255,255,0.12);
+}
+
+/* History */
+
+footer {
+  border-color: #202020 !important;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  main section {
+    padding: 28px 18px !important;
+  }
+
+  main section h1 {
+    font-size: 30px;
+  }
+
+  .grid > div[class~="bg-[#111]"] h3 {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
