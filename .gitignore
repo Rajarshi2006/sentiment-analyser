@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Large model artifacts (hosted on Hugging Face)
+sentiment-distilbert-final/
+*.zip
+*.safetensors
+*.bin
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vercel/
+*.local
+.DS_Store
