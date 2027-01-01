@@ -59,33 +59,10 @@ DistilBERT per-class F1: negative 0.80, neutral 0.76, positive 0.84. Neutral is 
 
 ---
 
-## Local Development
+## Limitations
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Build and lint:
-
-```powershell
-cd frontend
-npm run lint
-npm run build
-```
-
-### Optional: run the FastAPI backend
-
-The deployed app does not need this. The backend is a server-side reference that loads the same model from Hugging Face.
-
-```powershell
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload
-```
-
-- `GET /health` returns the status, device and model name.
-- `POST /predict` with `{"text": "your tweet"}` returns the sentiment, score and class probabilities.
-- CORS is configured for the local frontend at `http://localhost:5173`.
-- `verify_model.py` checks the model files and config on Hugging Face (needs `pip install requests`).
+- **First-load download:** The first prediction downloads the ~67.4 MB quantized ONNX model and WebAssembly runtime into the browser (cached locally afterward).
+- **Domain & language:** Fine-tuned on short English tweets from Kaggle; long-form articles, heavy sarcasm, mixed-sentiment sentences, or non-English text may be less accurate.
+- **Neutral class performance:** `neutral` has the lowest per-class F1 (`0.76` vs `0.80` negative and `0.84` positive) because mildly opinionated text overlaps with positive and negative classes.
+- **Client-side storage:** Prediction history and analytics are stored in the browser's `localStorage` and do not sync across devices.
+- **Single training run:** Reported metrics come from a single run (seed 42); small variance is expected across re-runs.
